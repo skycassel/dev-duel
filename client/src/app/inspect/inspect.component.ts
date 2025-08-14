@@ -8,8 +8,8 @@ import { UserService } from 'src/user.service';
 })
 export class InspectComponent implements OnInit {
 
-  username: string = ""
-
+  username: string = "";
+  submittedUsername: string = "";
 
   constructor(private userService: UserService) { }
 
@@ -21,9 +21,7 @@ export class InspectComponent implements OnInit {
   }
 
   onSubmit() {
+    this.submittedUsername = this.username;
     this.userService.inspectUser(this.username);
   }
-
-
-
 }
