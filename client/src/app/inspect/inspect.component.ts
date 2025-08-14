@@ -23,5 +23,8 @@ export class InspectComponent implements OnInit {
   onSubmit() {
     this.submittedUsername = this.username;
     this.userService.inspectUser(this.username);
+    if(this.username) {
+      document.getElementById('profile-card')?.removeAttribute('hidden');
+    }
   }
 }
