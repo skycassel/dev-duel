@@ -57,6 +57,11 @@ export class DuelComponent implements OnInit {
   }
 
   determineAndDisplayWinner() {
+    // Reset everything first
+    this.attributeWinners = {};
+    document.getElementById('winner1')?.setAttribute('hidden', '');
+    document.getElementById('winner2')?.setAttribute('hidden', '');
+
     let user1Score = 0;
     let user2Score = 0;
 
@@ -65,25 +70,25 @@ export class DuelComponent implements OnInit {
     user1Score += ((this.userOneData.followers + 1) / (this.userOneData.following + 1)) * 1000;
     user2Score += ((this.userTwoData.followers + 1) / (this.userTwoData.following + 1)) * 1000;
 
-    user1Score += this.userOneData.highestStars * 30;
-    user2Score += this.userTwoData.highestStars * 30;
+    user1Score += this.userOneData["highest-starred"] * 30;
+    user2Score += this.userTwoData["highest-starred"] * 30;
 
-    user1Score += this.userOneData.perfectRepos * 50;
-    user2Score += this.userTwoData.perfectRepos * 50;
+    user1Score += this.userOneData["perfect-repos"] * 50;
+    user2Score += this.userTwoData["perfect-repos"] * 50;
 
-    user1Score += this.userOneData.publicRepos * 20;
-    user2Score += this.userTwoData.publicRepos * 20;
+    user1Score += this.userOneData["public-repos"] * 20;
+    user2Score += this.userTwoData["public-repos"] * 20;
 
-    user1Score += this.userOneData.totalStars * 100;
-    user2Score += this.userTwoData.totalStars * 100;
+    user1Score += this.userOneData["total-stars"] * 100;
+    user2Score += this.userTwoData["total-stars"] * 100;
 
     // Displays winner and differences in their data
+    this.compareAttributes();
     if(user1Score > user2Score) {
       document.getElementById('winner1')?.removeAttribute('hidden');
     } else {
       document.getElementById('winner2')?.removeAttribute('hidden');
     }
-    this.compareAttributes();
   }
 
   private compareAttributes(): void {
