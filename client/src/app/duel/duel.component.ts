@@ -77,10 +77,12 @@ export class DuelComponent implements OnInit {
     user1Score += this.userOneData.totalStars * 100;
     user2Score += this.userTwoData.totalStars * 100;
 
-    const winner = user1Score > user2Score ? this.userOneData : this.userTwoData;
-    const loser = winner === this.userOneData ? this.userTwoData : this.userOneData;
-
     // Displays winner and differences in their data
+    if(user1Score > user2Score) {
+      document.getElementById('winner1')?.removeAttribute('hidden');
+    } else {
+      document.getElementById('winner2')?.removeAttribute('hidden');
+    }
     this.compareAttributes();
   }
 

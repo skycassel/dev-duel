@@ -16,7 +16,7 @@
 
   <div id="winners-container">
     <div class="profile-and-winner">
-      <h3 id="winner1"> Winner!!! </h3>
+      <h3 id="winner1" hidden> Winner!!! </h3>
       <app-profile 
         id="profile-card1" 
         [username]="submittedUsernameOne" 
@@ -27,11 +27,11 @@
         'publicRepos': getAttributeClass('publicRepos', 'player1'),
         'perfectRepos': getAttributeClass('perfectRepos', 'player1'),
         'highestStars': getAttributeClass('highestStars', 'player1')
-      }"></app-profile>
+      }" hidden></app-profile>
     </div>
 
     <div class="profile-and-winner">
-      <h3 id="winner2"> Winner!!! </h3>
+      <h3 id="winner2" hidden> Winner!!! </h3>
       <app-profile 
         id="profile-card2" 
         [username]="submittedUsernameTwo"
@@ -42,7 +42,7 @@
           'publicRepos': getAttributeClass('publicRepos', 'player2'),
           'perfectRepos': getAttributeClass('perfectRepos', 'player2'),
           'highestStars': getAttributeClass('highestStars', 'player2')
-        }"></app-profile>
+        }" hidden></app-profile>
     </div>
   </div>
 </div>
