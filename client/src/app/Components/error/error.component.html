@@ -1,0 +1,10 @@
+<div *ngIf="isVisible" class="error-container">
+    <div class="error-message">
+      <h4>Error</h4>
+      <p>{{ errorMessage }}</p>
+    </div>
+    <div class="error-tips" *ngIf="errorTips">
+      <h5>Tips:</h5>
+      <p>{{ errorTips }}</p>
+    </div>
+  </div>

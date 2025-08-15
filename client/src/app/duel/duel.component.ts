@@ -17,6 +17,11 @@ export class DuelComponent implements OnInit {
   userOneData: any = null;
   userTwoData: any = null;
 
+  // For error handling
+  errorMessage: string = "";
+  errorTips: string = "";
+  hasError: boolean = false;
+
   constructor(private userService: UserService) { }
 
   ngOnInit(): void {
@@ -31,6 +36,8 @@ export class DuelComponent implements OnInit {
   }
 
   onSubmit() {
+    this.clearError(); 
+
     this.submittedUsernameOne = this.usernameOne;
     this.submittedUsernameTwo = this.usernameTwo;
 
@@ -50,10 +57,35 @@ export class DuelComponent implements OnInit {
         this.userTwoData = users[1];
 
         this.determineAndDisplayWinner();
+      }).catch((error: any) => {
+        this.handleError(error);
       });
     } catch (error) {
-      console.error("Error getting user data. Error message: ", error);
+      this.handleError(error);
     }
+  }
+
+  private handleError(error: any): void {
+    console.error("Error getting user data:", error);
+
+    if (error && error.error && error.tips) {
+      this.errorMessage = error.error;
+      this.errorTips = error.tips;
+    } else if (error && error.message) {
+      this.errorMessage = error.message;
+      this.errorTips = "Please check the usernames and try again.";
+    } else {
+      this.errorMessage = "An unexpected error occurred.";
+      this.errorTips = "Please try again or contact support if the problem persists.";
+    }
+
+    this.hasError = true;
+  }
+
+  private clearError(): void {
+    this.hasError = false;
+    this.errorMessage = "";
+    this.errorTips = "";
   }
 
   determineAndDisplayWinner() {

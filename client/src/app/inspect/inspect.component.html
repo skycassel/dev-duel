@@ -9,6 +9,14 @@
   <app-text-input (usernameChange)="receiveUsername($event)"></app-text-input>
   <br />
   <br />
+
   <button class="submit-button" (click)="onSubmit()">Inspect</button>
+
+  <app-error 
+    [errorMessage]="errorMessage"
+    [errorTips]="errorTips"
+    [isVisible]="hasError">
+  </app-error>
+  
   <app-profile id="profile-card" [username]="submittedUsername" hidden></app-profile>
 </div>

@@ -14,16 +14,19 @@
 
   <button class="submit-button" (click)="onSubmit()">Duel</button>
 
-  <div id="winners-container">
+  <app-error 
+    [errorMessage]="errorMessage"
+    [errorTips]="errorTips"
+    [isVisible]="hasError">
+  </app-error>
+
+  <div id="winners-container" *ngIf="!hasError">
     <div class="profile-and-winner">
       <div class="winner-div">
         <h3 id="winner1" hidden> Winner!!! </h3>
       </div>
-      
-      <app-profile 
-        id="profile-card1" 
-        [username]="submittedUsernameOne" 
-        [attributeClasses]="{
+
+      <app-profile id="profile-card1" [username]="submittedUsernameOne" [attributeClasses]="{
         'totalStars': getAttributeClass('totalStars', 'player1'),
         'followers': getAttributeClass('followers', 'player1'),
         'following': getAttributeClass('following', 'player1'),
@@ -37,11 +40,8 @@
       <div class="winner-div">
         <h3 id="winner2" hidden> Winner!!! </h3>
       </div>
-      
-      <app-profile 
-        id="profile-card2" 
-        [username]="submittedUsernameTwo"
-        [attributeClasses]="{
+
+      <app-profile id="profile-card2" [username]="submittedUsernameTwo" [attributeClasses]="{
           'totalStars': getAttributeClass('totalStars', 'player2'),
           'followers': getAttributeClass('followers', 'player2'),
           'following': getAttributeClass('following', 'player2'),
