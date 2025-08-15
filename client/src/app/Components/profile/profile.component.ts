@@ -10,6 +10,7 @@ export class ProfileComponent implements OnInit, OnChanges {
 
   @Input() username: string = "";
   bio: string = "";
+  profilePicSrc: string = "";
   name: string = "";
   location: string = "";
   titles: string = "";
@@ -30,8 +31,8 @@ export class ProfileComponent implements OnInit, OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     if(changes['username'] && this.username) {
       const user = this.userService.inspectUser(this.username).then((user: any) => {
-        document.getElementById("profile-pic")?.setAttribute("src", user.avatar_url);
         this.bio = user.bio;
+        this.profilePicSrc = user.avatar_url;
         this.name = user.name;
         this.location = user.location;
         this.titles = user.titles;

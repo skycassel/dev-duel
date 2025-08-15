@@ -18,4 +18,15 @@
   <br />
   <br />
   <button class="submit-button" (click)="onSubmit()">Duel</button>
+  <div id="winners-container">
+    <div class="profile-and-winner">
+      <h3 id="winner1"> Winner!!! </h3>
+      <app-profile id="profile-card1" [username]="submittedUsernameOne"></app-profile>
+    </div>
+
+    <div class="profile-and-winner">
+      <h3 id="winner2"> Winner!!! </h3>
+      <app-profile id="profile-card2" [username]="submittedUsernameTwo"></app-profile>
+    </div>
+  </div>
 </div>

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { UserService } from 'src/user.service';
+//import { UserService } from 'src/user.service';
 
 @Component({
   selector: 'app-inspect',
@@ -11,7 +11,7 @@ export class InspectComponent implements OnInit {
   username: string = "";
   submittedUsername: string = "";
 
-  constructor(private userService: UserService) { }
+  constructor() { }
 
   ngOnInit(): void {
   }
@@ -22,7 +22,6 @@ export class InspectComponent implements OnInit {
 
   onSubmit() {
     this.submittedUsername = this.username;
-    this.userService.inspectUser(this.username);
     if(this.username) {
       document.getElementById('profile-card')?.removeAttribute('hidden');
     }
