@@ -9,6 +9,8 @@ import { UserService } from 'src/user.service';
 export class ProfileComponent implements OnInit, OnChanges {
 
   @Input() username: string = "";
+  @Input() attributeClasses: { [key: string]: string } = {};
+
   bio: string = "";
   profilePicSrc: string = "";
   name: string = "";
@@ -45,5 +47,9 @@ export class ProfileComponent implements OnInit, OnChanges {
         this.following = user.following;
       });
     }
+  }
+
+  getAttributeClass(attribute: string): string {
+    return this.attributeClasses[attribute] || '';
   }
 }

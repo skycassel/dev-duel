@@ -31,32 +31,32 @@
         </div>
 
         <div class="attribute">
-            <h4>total stars</h4>
+            <h4 [class]="getAttributeClass('totalStars')">total stars</h4>
             <p id="total-stars" [innerHTML]="totalStars"></p>
         </div>
 
         <div class="attribute">
-            <h4>highest star count</h4>
+            <h4 [class]="getAttributeClass('highestStars')">highest star count</h4>
             <p id="highest-star-count" [innerHTML]="highestStars"></p>
         </div>
 
         <div class="attribute">
-            <h4>public repos</h4>
+            <h4 [class]="getAttributeClass('publicRepos')">public repos</h4>
             <p id="public-repos" [innerHTML]="publicRepos"></p>
         </div>
 
         <div class="attribute">
-            <h4>perfect repos</h4>
+            <h4 [class]="getAttributeClass('perfectRepos')">perfect repos</h4>
             <p id="perfect-repos" [innerHTML]="perfectRepos"></p>
         </div>
 
         <div class="attribute">
-            <h4>followers</h4>
+            <h4 [class]="getAttributeClass('followers')">followers</h4>
             <p id="followers" [innerHTML]="followers"></p>
         </div>
 
         <div class="attribute">
-            <h4>following</h4>
+            <h4 [class]="getAttributeClass('following')">following</h4>
             <p id="following" [innerHTML]="following"></p>
         </div>
     </div>

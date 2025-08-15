@@ -12,6 +12,11 @@ export class DuelComponent implements OnInit {
   submittedUsernameOne: string = ""
   submittedUsernameTwo: string = ""
 
+  attributeWinners: { [key: string]: "player1" | "player2" | "tie" } = {};
+
+  userOneData: any = null;
+  userTwoData: any = null;
+
   constructor(private userService: UserService) { }
 
   ngOnInit(): void {
@@ -30,41 +35,102 @@ export class DuelComponent implements OnInit {
     this.submittedUsernameTwo = this.usernameTwo;
 
     // Show profile cards
-    if(this.usernameOne && this.usernameOne) {
+    if (this.usernameOne && this.usernameOne) {
       document.getElementById('profile-card1')?.removeAttribute('hidden');
       document.getElementById('profile-card2')?.removeAttribute('hidden');
     }
 
-    // Determine and show the winner
-    this.determineWinner()
+    this.getUserData();
   }
 
-  determineWinner() {
-    this.userService.duelUsers(this.usernameOne, this.usernameTwo).then( (users: any) => {
-      let user1Score = 0;
-      let user2Score = 0;
+  private async getUserData(): Promise<void> {
+    try {
+      this.userService.duelUsers(this.usernameOne, this.usernameTwo).then((users: any) => {
+        this.userOneData = users[0];
+        this.userTwoData = users[1];
 
-      // More followers & higher follower to following ratio = higher score
-      // +1s to account for accounts with 0 followers and/or following
-      user1Score += ((users[0].followers + 1) / (users[0].following + 1)) * 1000;
-      user2Score += ((users[1].followers + 1) / (users[1].following + 1)) * 1000;
+        this.determineAndDisplayWinner();
+      });
+    } catch (error) {
+      console.error("Error getting user data. Error message: ", error);
+    }
+  }
 
-      user1Score += users[0].highestStars * 30;
-      user2Score += users[1].highestStars * 30;
+  determineAndDisplayWinner() {
+    let user1Score = 0;
+    let user2Score = 0;
 
-      user1Score += users[0].perfectRepos * 50;
-      user2Score += users[1].perfectRepos * 50;
+    // More followers & higher follower to following ratio = higher score
+    // +1s to account for accounts with 0 followers and/or following
+    user1Score += ((this.userOneData.followers + 1) / (this.userOneData.following + 1)) * 1000;
+    user2Score += ((this.userTwoData.followers + 1) / (this.userTwoData.following + 1)) * 1000;
 
-      user1Score += users[0].publicRepos * 20;
-      user2Score += users[1].publicRepos * 20;
+    user1Score += this.userOneData.highestStars * 30;
+    user2Score += this.userTwoData.highestStars * 30;
 
-      user1Score += users[0].totalStars * 100;
-      user2Score += users[1].totalStars * 100;
+    user1Score += this.userOneData.perfectRepos * 50;
+    user2Score += this.userTwoData.perfectRepos * 50;
 
-      return user1Score > user2Score ? users[0].username : users[1].username;
-    }).then( winner => { 
-      console.log(`${winner} wins!`);
+    user1Score += this.userOneData.publicRepos * 20;
+    user2Score += this.userTwoData.publicRepos * 20;
+
+    user1Score += this.userOneData.totalStars * 100;
+    user2Score += this.userTwoData.totalStars * 100;
+
+    const winner = user1Score > user2Score ? this.userOneData : this.userTwoData;
+    const loser = winner === this.userOneData ? this.userTwoData : this.userOneData;
+
+    // Displays winner and differences in their data
+    this.compareAttributes();
+  }
+
+  private compareAttributes(): void {
+    const attributes = ["totalStars", "highestStars", "publicRepos", "perfectRepos", "followers", "following"];
+
+    attributes.forEach(attr => {
+      let value1, value2;
+
+      switch (attr) {
+        case "totalStars":
+          value1 = this.userOneData["total-stars"];
+          value2 = this.userTwoData["total-stars"];
+          break;
+        case "highestStars":
+          value1 = this.userOneData["highest-starred"];
+          value2 = this.userTwoData["highest-starred"];
+          break;
+        case "publicRepos":
+          value1 = this.userOneData["public-repos"];
+          value2 = this.userTwoData["public-repos"];
+          break;
+        case "perfectRepos":
+          value1 = this.userOneData["perfect-repos"];
+          value2 = this.userTwoData["perfect-repos"];
+          break;
+        default:
+          value1 = this.userOneData[attr];
+          value2 = this.userTwoData[attr];
+      }
+
+      if(value1 > value2) {
+        this.attributeWinners[attr] = 'player1';
+      } else if(value2 > value1) {
+        this.attributeWinners[attr] = 'player2';
+      } else{
+        this.attributeWinners[attr] = 'tie';
+      }
     })
+  }
 
+  getAttributeClass(attribute: string, player: "player1" | "player2"): string {
+    const winner = this.attributeWinners[attribute];
+
+    if(winner === player) {
+      return "attribute-winner";
+    } else if(winner == "tie") {
+      return "attribute-tie";
+    } else {
+      return "attribute-loser";
+    }
   }
 }

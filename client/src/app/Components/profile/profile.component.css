@@ -70,4 +70,17 @@ h4 {
     flex: 1;
 }
 
+.attribute-tie {
+    background: #fdd046 !important;
+    font-weight: normal;
+}
 
+.attribute-winner {
+    background: #4da862 !important;
+    font-weight: bold;
+}
+
+.attribute-loser {
+    background: #d95764 !important;
+    font-weight: normal;
+}
