@@ -38,3 +38,10 @@
   margin-top: 20px;
   gap: 10px;
 }
+
+.winner-div {
+  height: 65px;
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
