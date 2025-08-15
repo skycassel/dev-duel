@@ -35,17 +35,22 @@ export class DuelComponent implements OnInit {
     this.usernameTwo = valueEmitted;
   }
 
+  showProfiles: boolean = false;
+  showWinner1: boolean = false;
+  showWinner2: boolean = false;
+
   onSubmit() {
+    // Clear previous errors, profile cards, and winners
     this.clearError(); 
+    this.showProfiles = false;
+    this.showWinner1 = false;
+    this.showWinner2 = false;
 
     this.submittedUsernameOne = this.usernameOne;
     this.submittedUsernameTwo = this.usernameTwo;
 
-    // Show profile cards
-    if (this.usernameOne && this.usernameOne) {
-      document.getElementById('profile-card1')?.removeAttribute('hidden');
-      document.getElementById('profile-card2')?.removeAttribute('hidden');
-    }
+    //document.getElementById('winner1')?.setAttribute('hidden', '');
+    //document.getElementById('winner2')?.setAttribute('hidden', '');
 
     this.getUserData();
   }
@@ -55,6 +60,8 @@ export class DuelComponent implements OnInit {
       this.userService.duelUsers(this.usernameOne, this.usernameTwo).then((users: any) => {
         this.userOneData = users[0];
         this.userTwoData = users[1];
+
+        this.showProfiles = true;
 
         this.determineAndDisplayWinner();
       }).catch((error: any) => {
@@ -91,8 +98,8 @@ export class DuelComponent implements OnInit {
   determineAndDisplayWinner() {
     // Reset everything first
     this.attributeWinners = {};
-    document.getElementById('winner1')?.setAttribute('hidden', '');
-    document.getElementById('winner2')?.setAttribute('hidden', '');
+    this.showWinner1 = false;
+    this.showWinner2 = false;
 
     let user1Score = 0;
     let user2Score = 0;
@@ -117,9 +124,9 @@ export class DuelComponent implements OnInit {
     // Displays winner and differences in their data
     this.compareAttributes();
     if(user1Score > user2Score) {
-      document.getElementById('winner1')?.removeAttribute('hidden');
+      this.showWinner1 = true;
     } else {
-      document.getElementById('winner2')?.removeAttribute('hidden');
+      this.showWinner2 = true;
     }
   }
 

@@ -20,10 +20,10 @@
     [isVisible]="hasError">
   </app-error>
 
-  <div id="winners-container" *ngIf="!hasError">
+  <div id="winners-container" *ngIf="!hasError && showProfiles">
     <div class="profile-and-winner">
       <div class="winner-div">
-        <h3 id="winner1" hidden> Winner!!! </h3>
+        <h3 *ngIf="showWinner1"> Winner!!! </h3>
       </div>
 
       <app-profile id="profile-card1" [username]="submittedUsernameOne" [attributeClasses]="{
@@ -33,12 +33,12 @@
         'publicRepos': getAttributeClass('publicRepos', 'player1'),
         'perfectRepos': getAttributeClass('perfectRepos', 'player1'),
         'highestStars': getAttributeClass('highestStars', 'player1')
-      }" hidden></app-profile>
+      }"></app-profile>
     </div>
 
     <div class="profile-and-winner">
       <div class="winner-div">
-        <h3 id="winner2" hidden> Winner!!! </h3>
+        <h3 *ngIf="showWinner2"> Winner!!! </h3>
       </div>
 
       <app-profile id="profile-card2" [username]="submittedUsernameTwo" [attributeClasses]="{
@@ -48,7 +48,7 @@
           'publicRepos': getAttributeClass('publicRepos', 'player2'),
           'perfectRepos': getAttributeClass('perfectRepos', 'player2'),
           'highestStars': getAttributeClass('highestStars', 'player2')
-        }" hidden></app-profile>
+        }"></app-profile>
     </div>
   </div>
 </div>
